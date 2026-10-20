@@ -21,8 +21,10 @@ public class VehiculeServiceImpl implements IVehiculeService {
         if (vehicule.getIdVehicule() != null) {
             throw new IllegalArgumentException("Un nouveau véhicule ne doit pas avoir d'id");
         }
-        if (vehicule.getTarifJournalier() == null
-                || vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
+        if (vehicule.getTarifJournalier() == null) {
+            throw new IllegalArgumentException("Le tarif journalier est obligatoire");
+        }
+        if (vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Le tarif journalier ne peut pas être négatif");
         }
         return vehiculeRepository.save(vehicule);

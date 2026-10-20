@@ -42,13 +42,18 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public Contrat update(Long id, Contrat contrat) {
         Contrat existant = findById(id);
+
         if (contrat.getMontantTotal() != null
                 && contrat.getMontantTotal().compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Le montant total ne peut pas être négatif");
         }
+
         existant.setDateSignature(contrat.getDateSignature());
         existant.setMontantTotal(contrat.getMontantTotal());
-        existant.setValide(contrat.getValide());
+
+        // ⚠️ LA CORRECTION EST ICI : isValide() au lieu de getValide()
+        existant.setValide(contrat.isValide());
+
         existant.setReservation(contrat.getReservation());
         return contratRepository.save(existant);
     }

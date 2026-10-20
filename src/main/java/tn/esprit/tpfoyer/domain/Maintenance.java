@@ -1,7 +1,10 @@
 package tn.esprit.tpfoyer.domain;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
@@ -21,6 +24,5 @@ public class Maintenance {
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "vehicule_id")
     private Vehicule vehicule;
 }
