@@ -51,7 +51,6 @@ public class ContratServiceImpl implements IContratService {
         existant.setDateSignature(contrat.getDateSignature());
         existant.setMontantTotal(contrat.getMontantTotal());
 
-        // ⚠️ LA CORRECTION EST ICI : isValide() au lieu de getValide()
         existant.setValide(contrat.isValide());
 
         existant.setReservation(contrat.getReservation());

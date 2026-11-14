@@ -48,4 +48,12 @@ public class Vehicule {
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     @JsonIgnore
     private List<Maintenance> maintenances = new ArrayList<>();
+
+    public void addEquipement(Equipement equipement) {
+        this.equipements.add(equipement);
+    }
+
+    public void removeEquipement(Equipement equipement) {
+        this.equipements.remove(equipement);
+    }
 }

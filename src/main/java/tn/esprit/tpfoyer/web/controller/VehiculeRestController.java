@@ -67,4 +67,18 @@ public class VehiculeRestController {
     public void deleteById(@Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
         vehiculeService.deleteById(id);
     }
+
+    @PutMapping("/{idVehicule}/agences/{idAgence}")
+    public Vehicule assignToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.assignToAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idequipement}")
+    public Vehicule assignToEquipement(@PathVariable Long idVehicule, @PathVariable Long idequipement) {
+        return vehiculeService.assignToEquipement(idVehicule, idequipement);
+    }
+    @DeleteMapping("/{idVehicule}/equipements/{idequipement}")
+    public Vehicule unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idequipement) {
+        return vehiculeService.unassignEquipement(idVehicule, idequipement);
+    }
 }
