@@ -1,84 +1,97 @@
 package tn.esprit.tpfoyer.web.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpfoyer.domain.Vehicule;
+import tn.esprit.tpfoyer.domain.CategorieVehicule;
+import tn.esprit.tpfoyer.domain.StatutVehicule;
+import tn.esprit.tpfoyer.dto.VehiculeRequestDTO;
+import tn.esprit.tpfoyer.dto.VehiculeResponseDTO;
+import tn.esprit.tpfoyer.dto.VehiculeResumeDTO;
 import tn.esprit.tpfoyer.service.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
-@Tag(name = "Véhicules", description = "Gestion des véhicules")
 @RestController
-@RequestMapping("/vehicules")
+@RequestMapping("/api/vehicules")
 @RequiredArgsConstructor
 public class VehiculeRestController {
 
-    private final IVehiculeService vehiculeService;
+    private final IVehiculeService service;
 
-    @Operation(summary = "Lister les véhicules")
-    @ApiResponse(responseCode = "200", description = "Liste des véhicules")
     @GetMapping
-    public List<Vehicule> findAll() {
-        return vehiculeService.findAll();
+    public List<VehiculeResumeDTO> findAll() {
+        return service.findAll();
     }
 
-    @Operation(summary = "Consulter un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @GetMapping("/{id}")
-    public Vehicule findById(@Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
-        return vehiculeService.findById(id);
+    public VehiculeResponseDTO findById(@PathVariable Long id) {
+        return service.findById(id);
     }
 
-    @Operation(summary = "Créer un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Véhicule créé"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return vehiculeService.create(vehicule);
+    public ResponseEntity<VehiculeResponseDTO> create(@Valid @RequestBody VehiculeRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
     }
 
-    @Operation(summary = "Modifier un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Véhicule modifié"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PutMapping("/{id}")
-    public Vehicule update(@Parameter(description = "Identifiant du véhicule") @PathVariable Long id,
-                           @RequestBody Vehicule vehicule) {
-        return vehiculeService.update(id, vehicule);
+    public VehiculeResponseDTO update(@PathVariable Long id, @Valid @RequestBody VehiculeRequestDTO dto) {
+        return service.update(id, dto);
     }
 
-    @Operation(summary = "Supprimer un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Véhicule supprimé"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
-        vehiculeService.deleteById(id);
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/{idVehicule}/agences/{idAgence}")
-    public Vehicule assignToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
-        return vehiculeService.assignToAgence(idVehicule, idAgence);
+    // ===== Keywords =====
+
+    @GetMapping("/recherche/marque/{marque}")
+    public List<VehiculeResumeDTO> findByMarque(@PathVariable String marque) {
+        return service.findByMarque(marque);
     }
 
-    @PutMapping("/{idVehicule}/equipements/{idequipement}")
-    public Vehicule assignToEquipement(@PathVariable Long idVehicule, @PathVariable Long idequipement) {
-        return vehiculeService.assignToEquipement(idVehicule, idequipement);
+    @GetMapping("/recherche/categorie/{categorie}/statut/{statut}")
+    public List<VehiculeResumeDTO> findByCategorieAndStatut(@PathVariable CategorieVehicule categorie, @PathVariable StatutVehicule statut) {
+        return service.findByCategorieAndStatut(categorie, statut);
     }
-    @DeleteMapping("/{idVehicule}/equipements/{idequipement}")
-    public Vehicule unassignEquipement(@PathVariable Long idVehicule, @PathVariable Long idequipement) {
-        return vehiculeService.unassignEquipement(idVehicule, idequipement);
+
+    @GetMapping("/recherche/tarif/{min}/{max}")
+    public List<VehiculeResumeDTO> findByTarifEntre(@PathVariable BigDecimal min, @PathVariable BigDecimal max) {
+        return service.findByTarifEntre(min, max);
+    }
+
+    @GetMapping("/recherche/modele/{motCle}")
+    public List<VehiculeResumeDTO> findByModeleContenant(@PathVariable String motCle) {
+        return service.findByModeleContenant(motCle);
+    }
+
+    @GetMapping("/recherche/top3")
+    public List<VehiculeResumeDTO> findTroisMoinsChers() {
+        return service.findTroisMoinsChers();
+    }
+
+    @GetMapping("/recherche/agence/{agenceId}")
+    public List<VehiculeResumeDTO> findByAgence(@PathVariable Long agenceId) {
+        return service.findByAgence(agenceId);
+    }
+
+    @GetMapping("/recherche/sans-agence")
+    public List<VehiculeResumeDTO> findSansAgence() {
+        return service.findSansAgence();
+    }
+
+    @GetMapping("/existe/{immatriculation}")
+    public boolean existsByImmatriculation(@PathVariable String immatriculation) {
+        return service.existsByImmatriculation(immatriculation);
+    }
+
+    @GetMapping("/count/{statut}")
+    public long countByStatut(@PathVariable StatutVehicule statut) {
+        return service.countByStatut(statut);
     }
 }
