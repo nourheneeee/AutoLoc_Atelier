@@ -2,7 +2,6 @@ package tn.esprit.tpfoyer.dto;
 
 import tn.esprit.tpfoyer.domain.CategorieVehicule;
 import tn.esprit.tpfoyer.domain.StatutVehicule;
-
 import java.math.BigDecimal;
 import java.util.List;
 

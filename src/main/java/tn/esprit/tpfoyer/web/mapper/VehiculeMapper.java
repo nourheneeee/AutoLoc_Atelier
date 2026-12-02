@@ -7,7 +7,6 @@ import tn.esprit.tpfoyer.domain.Vehicule;
 import tn.esprit.tpfoyer.dto.VehiculeRequestDTO;
 import tn.esprit.tpfoyer.dto.VehiculeResponseDTO;
 import tn.esprit.tpfoyer.dto.VehiculeResumeDTO;
-
 import java.util.List;
 
 @Mapper(componentModel = "spring")

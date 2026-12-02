@@ -2,7 +2,6 @@ package tn.esprit.tpfoyer.dto;
 
 import jakarta.validation.constraints.*;
 import tn.esprit.tpfoyer.domain.CategorieVehicule;
-
 import java.math.BigDecimal;
 
 public record VehiculeRequestDTO(

@@ -48,8 +48,6 @@ public class VehiculeRestController {
         return ResponseEntity.noContent().build();
     }
 
-    // ===== Keywords =====
-
     @GetMapping("/recherche/marque/{marque}")
     public List<VehiculeResumeDTO> findByMarque(@PathVariable String marque) {
         return service.findByMarque(marque);
@@ -93,5 +91,20 @@ public class VehiculeRestController {
     @GetMapping("/count/{statut}")
     public long countByStatut(@PathVariable StatutVehicule statut) {
         return service.countByStatut(statut);
+    }
+
+    @GetMapping("/ville/{ville}")
+    public List<VehiculeResumeDTO> findByVille(@PathVariable String ville) {
+        return service.findByVille(ville);
+    }
+
+    @GetMapping("/equipement/{libelle}")
+    public List<VehiculeResumeDTO> findByEquipement(@PathVariable String libelle) {
+        return service.findByEquipement(libelle);
+    }
+
+    @GetMapping("/equipements-min/{n}")
+    public List<VehiculeResumeDTO> findByEquipementsMin(@PathVariable long n) {
+        return service.findByAuMoinsNEquipements(n);
     }
 }

@@ -5,29 +5,19 @@ import tn.esprit.tpfoyer.domain.StatutVehicule;
 import tn.esprit.tpfoyer.dto.VehiculeRequestDTO;
 import tn.esprit.tpfoyer.dto.VehiculeResponseDTO;
 import tn.esprit.tpfoyer.dto.VehiculeResumeDTO;
-
 import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
-
     VehiculeResponseDTO create(VehiculeRequestDTO dto);
-
     VehiculeResponseDTO findById(Long id);
-
     List<VehiculeResumeDTO> findAll();
-
     VehiculeResponseDTO update(Long id, VehiculeRequestDTO dto);
-
     void deleteById(Long id);
-
     VehiculeResponseDTO assignToAgence(Long idVehicule, Long idAgence);
-
     VehiculeResponseDTO assignToEquipement(Long idVehicule, Long idequipement);
-
     VehiculeResponseDTO unassignEquipement(Long idVehicule, Long idequipement);
 
-    // ===== Keywords K1 à K10 =====
     List<VehiculeResumeDTO> findByMarque(String marque);
     List<VehiculeResumeDTO> findByCategorieAndStatut(CategorieVehicule categorie, StatutVehicule statut);
     List<VehiculeResumeDTO> findByTarifEntre(BigDecimal min, BigDecimal max);
@@ -38,4 +28,8 @@ public interface IVehiculeService {
     List<VehiculeResumeDTO> findTroisMoinsChers();
     List<VehiculeResumeDTO> findByAgence(Long agenceId);
     List<VehiculeResumeDTO> findSansAgence();
+
+    List<VehiculeResumeDTO> findByVille(String ville);
+    List<VehiculeResumeDTO> findByEquipement(String libelle);
+    List<VehiculeResumeDTO> findByAuMoinsNEquipements(long n);
 }
